@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,14 +58,14 @@
       <h1>Ben’s English Beats</h1>
       <div class="sub"><a href="https://www.threads.com/@ben.scribble" target="_blank" rel="noopener">@ben.scribble</a> · by Muse</div>
     </div>
-    <input type="search" id="q" placeholder="搜尋歌曲或歌手">
+    <input type="search" id="q" placeholder="Search songs or artists">
   </header>
 
   <section class="latest" id="latest"></section>
 
   <table>
     <colgroup><col class="c-date"><col class="c-song"><col class="c-link"><col class="c-link"><col class="c-link"></colgroup>
-    <thead><tr><th>日期 / 發文時間</th><th>歌曲</th><th>發文連結</th><th>YouTube</th><th>Spotify</th></tr></thead>
+    <thead><tr><th>Date / Time</th><th>Song</th><th>Threads</th><th>YouTube</th><th>Spotify</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <footer id="foot"></footer>
@@ -82,7 +82,7 @@ function render(list){
       '<div><div class="kicker">最新發文 · '+esc(latest.date)+' '+esc(latest.time)+'</div>'+
       '<h2>'+esc(latest.title)+'</h2>'+
       '<div class="meta">'+esc(latest.artist)+' / '+esc(latest.year)+'</div>'+
-      '<div class="links"><a href="'+esc(latest.threads)+'" target="_blank" rel="noopener">Threads 貼文</a>'+
+      '<div class="links"><a href="'+esc(latest.threads)+'" target="_blank" rel="noopener">Threads</a>'+
       '<a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">YouTube</a>'+
       '<a href="'+esc(latest.spotify)+'" target="_blank" rel="noopener">Spotify</a></div></div>'+
       '<div class="yt"><div class="frame">'+(id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':'')+
@@ -98,8 +98,8 @@ function render(list){
 fetch('songs.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   songs=d.songs||[];
   render(songs);
-  const u=(d.updated_at||'').replace('T',' ').slice(0,16).replace(/-/g,'/');document.getElementById('foot').innerHTML='<span>'+u+'</span><span>by yfp91</span>';
-}).catch(()=>{document.getElementById('foot').textContent='資料載入失敗，請稍後重新整理。'});
+  const u=(d.updated_at||'').replace('T',' ').slice(0,16).replace(/-/g,'/');document.getElementById('foot').innerHTML='<span>'+u+'</span><span>by yfp91, tw</span>';
+}).catch(()=>{document.getElementById('foot').textContent='Failed to load. Please refresh later.'});
 document.getElementById('q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   render(q?songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q)):songs);
