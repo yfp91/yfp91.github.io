@@ -79,7 +79,7 @@ function render(list){
   if(latest){
     const id=ytId(latest.youtube);
     document.getElementById('latest').innerHTML=
-      '<div><div class="kicker">最新發文 · '+esc(latest.date)+' '+esc(latest.time)+'</div>'+
+      '<div><div class="kicker">Latest · '+esc(latest.date)+' '+esc(latest.time)+'</div>'+
       '<h2>'+esc(latest.title)+'</h2>'+
       '<div class="meta">'+esc(latest.artist)+' / '+esc(latest.year)+'</div>'+
       '<div class="links"><a href="'+esc(latest.threads)+'" target="_blank" rel="noopener">Threads</a>'+
