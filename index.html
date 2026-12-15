@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ben.scribble 發文歌曲紀錄</title>
+<style>
+  :root{color-scheme:light;--bg:#f7f5f0;--card:#ffffff;--ink:#1c1a17;--muted:#6f6a61;--line:#e3ded2;--accent:#b34724}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
+  h1{font-size:28px;margin:0;letter-spacing:.02em}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  .sub a{color:var(--accent);text-decoration:none}
+  input[type=search]{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;min-width:220px}
+  .latest{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+  .latest .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  .latest h2{font-size:34px;margin:8px 0 4px;line-height:1.15}
+  .latest .meta{color:var(--muted);font-size:15px}
+  .links{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .links a{display:inline-block;padding:6px 12px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;background:#fff}
+  .links a:hover{background:var(--ink);color:#fff}
+  .yt{flex:0 0 400px;max-width:100%}
+  .yt .frame{position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden}
+  .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt .cap{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+  .yt .cap a{color:var(--accent);text-decoration:none}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+  th{font-size:12px;letter-spacing:.12em;color:var(--muted);background:#fbf9f4}
+  tr:last-child td{border-bottom:0}
+  .date{white-space:nowrap}.date .t{color:var(--muted)}
+  .song .title{font-weight:700;font-size:15px}.song .artist{color:var(--muted);margin-top:2px}
+  td a{color:var(--accent);text-decoration:none;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+  footer{color:var(--muted);font-size:12px;margin-top:16px}
+  @media(max-width:760px){
+    .latest{flex-direction:column}
+    .yt{flex:none;width:100%}
+    .latest h2{font-size:26px}
+    th:nth-child(3),td:nth-child(3){display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ben.scribble 發文歌曲紀錄</h1>
+      <div class="sub">每天 08:00 / 12:00 / 16:00 / 20:00，從英文歌單隨機選一首歌介紹 · <a href="https://www.threads.com/@ben.scribble" target="_blank" rel="noopener">@ben.scribble</a></div>
+    </div>
+    <input type="search" id="q" placeholder="搜尋歌曲或歌手">
+  </header>
+
+  <section class="latest" id="latest"></section>
+
+  <table>
+    <thead><tr><th>日期 / 發文時間</th><th>歌曲</th><th>發文連結</th><th>YouTube</th><th>Spotify</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <footer id="foot"></footer>
+</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ytId=u=>{const m=String(u).match(/youtu\.be\/([\w-]+)/)||String(u).match(/[?&]v=([\w-]+)/);return m?m[1]:''};
+let songs=[];
+function render(list){
+  const latest=songs[0];
+  if(latest){
+    const id=ytId(latest.youtube);
+    document.getElementById('latest').innerHTML=
+      '<div><div class="kicker">最新發文 · '+esc(latest.date)+' '+esc(latest.time)+'</div>'+
+      '<h2>'+esc(latest.title)+'</h2>'+
+      '<div class="meta">'+esc(latest.artist)+' / '+esc(latest.year)+'</div>'+
+      '<div class="links"><a href="'+esc(latest.threads)+'" target="_blank" rel="noopener">Threads 貼文</a>'+
+      '<a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">YouTube</a>'+
+      '<a href="'+esc(latest.spotify)+'" target="_blank" rel="noopener">Spotify</a></div></div>'+
+      '<div class="yt"><div class="frame">'+(id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':'')+
+      '</div><div class="cap"><a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">'+esc(latest.youtube)+'</a></div></div>';
+  }
+  document.getElementById('rows').innerHTML=list.map(s=>
+    '<tr><td class="date">'+esc(s.date)+'<br><span class="t">'+esc(s.time)+'</span></td>'+
+    '<td class="song"><div class="title">'+esc(s.title)+'</div><div class="artist">'+esc(s.artist)+' / '+esc(s.year)+'</div></td>'+
+    '<td><a href="'+esc(s.threads)+'" target="_blank" rel="noopener">Threads</a></td>'+
+    '<td><a href="'+esc(s.youtube)+'" target="_blank" rel="noopener">YouTube</a></td>'+
+    '<td><a href="'+esc(s.spotify)+'" target="_blank" rel="noopener">Spotify</a></td></tr>').join('');
+}
+fetch('songs.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+  songs=d.songs||[];
+  render(songs);
+  document.getElementById('foot').textContent='共 '+songs.length+' 篇 · 最後更新 '+(d.updated_at||'')+'（Asia/Taipei）';
+}).catch(()=>{document.getElementById('foot').textContent='資料載入失敗，請稍後重新整理。'});
+document.getElementById('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  render(q?songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q)):songs);
+});
+</script>
+</body>
+</html>
