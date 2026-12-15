@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>ben.scribble 發文歌曲紀錄</title>
+<title>Ben’s English Beats</title>
 <style>
   :root{color-scheme:light;--bg:#f7f5f0;--card:#ffffff;--ink:#1c1a17;--muted:#6f6a61;--line:#e3ded2;--accent:#b34724}
   *{box-sizing:border-box}
@@ -37,7 +37,7 @@
   .song .title{font-weight:700;font-size:15px}.song .artist{color:var(--muted);margin-top:2px}
   td a{color:var(--accent);text-decoration:none;white-space:nowrap}
   td a:hover{text-decoration:underline}
-  footer{color:var(--muted);font-size:12px;margin-top:16px}
+  footer{color:var(--muted);font-size:12px;margin-top:16px;display:flex;justify-content:space-between;gap:16px}
   @media(max-width:760px){
     .latest{flex-direction:column}
     .yt{flex:none;width:100%}
@@ -55,8 +55,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>ben.scribble 發文歌曲紀錄</h1>
-      <div class="sub">每天 08:00 / 12:00 / 16:00 / 20:00，從英文歌單隨機選一首歌介紹 · <a href="https://www.threads.com/@ben.scribble" target="_blank" rel="noopener">@ben.scribble</a></div>
+      <h1>Ben’s English Beats</h1>
+      <div class="sub"><a href="https://www.threads.com/@ben.scribble" target="_blank" rel="noopener">@ben.scribble</a> · by Muse</div>
     </div>
     <input type="search" id="q" placeholder="搜尋歌曲或歌手">
   </header>
@@ -98,7 +98,7 @@ function render(list){
 fetch('songs.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   songs=d.songs||[];
   render(songs);
-  document.getElementById('foot').textContent='共 '+songs.length+' 篇 · 最後更新 '+(d.updated_at||'')+'（Asia/Taipei）';
+  const u=(d.updated_at||'').replace('T',' ').slice(0,16).replace(/-/g,'/');document.getElementById('foot').innerHTML='<span>'+u+'</span><span>by yfp91</span>';
 }).catch(()=>{document.getElementById('foot').textContent='資料載入失敗，請稍後重新整理。'});
 document.getElementById('q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
