@@ -65,7 +65,7 @@
 
   <table>
     <colgroup><col class="c-date"><col class="c-song"><col class="c-link"><col class="c-link"><col class="c-link"></colgroup>
-    <thead><tr><th>Date / Time</th><th>Song / Artist / Year</th><th>Threads</th><th>YouTube</th><th>Spotify</th></tr></thead>
+    <thead><tr><th>Date / Time</th><th>Title / Artist / Year</th><th>Threads</th><th>YouTube</th><th>Spotify</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <footer id="foot"></footer>
@@ -99,7 +99,7 @@ function render(list){
 fetch('songs.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   songs=d.songs||[];
   render(songs);
-  const u=(d.updated_at||'').replace('T',' ').slice(0,16).replace(/-/g,'/');document.getElementById('foot').innerHTML='<span>'+u+'</span><span>by yfp91, tw</span>';
+  const u=(d.updated_at||'').replace('T',' ').slice(0,16).replace(/-/g,'/');document.getElementById('foot').innerHTML='<span>'+u+'</span><span>by bp91</span>';
 }).catch(()=>{document.getElementById('foot').textContent='Failed to load. Please refresh later.'});
 document.getElementById('q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
