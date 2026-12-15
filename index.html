@@ -14,7 +14,9 @@
   h1{font-size:28px;margin:0;letter-spacing:.02em}
   .sub{color:var(--muted);font-size:14px;margin-top:6px}
   .sub a{color:var(--accent);text-decoration:none}
-  input[type=search]{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;min-width:220px}
+  .searchrow{display:flex;justify-content:flex-end;padding-top:12px}
+  input.search{display:block;width:208px;min-height:32px;padding:6px 10px;border:1px solid #e4e4e0;border-radius:0;background:#fff;color:#111;font-size:14px;line-height:20px;font-family:inherit}
+  input.search::placeholder{color:#6b6b66}
   .latest{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
   .latest .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
   .latest h2{font-size:34px;margin:8px 0 4px;line-height:1.15}
@@ -58,8 +60,8 @@
       <h1>Ben’s English Beats</h1>
       <div class="sub"><a href="https://www.threads.com/@ben.scribble" target="_blank" rel="noopener">@ben.scribble</a> · by Muse</div>
     </div>
-    <input type="search" id="q" placeholder="Search songs or artists">
   </header>
+  <div class="searchrow"><input id="q" class="search" aria-label="Search by title or artist" placeholder="Search title / artist / year"></div>
 
   <section class="latest" id="latest"></section>
 
@@ -103,7 +105,7 @@ fetch('songs.json?v='+Date.now()).then(r=>r.json()).then(d=>{
 }).catch(()=>{document.getElementById('foot').textContent='Failed to load. Please refresh later.'});
 document.getElementById('q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
-  render(q?songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q)):songs);
+  render(q?songs.filter(s=>(s.title+' '+s.artist+' '+s.year).toLowerCase().includes(q)):songs);
 });
 </script>
 </body>
