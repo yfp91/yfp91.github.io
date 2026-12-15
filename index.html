@@ -28,7 +28,7 @@
   .yt .cap{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
   .yt .cap a{color:var(--accent);text-decoration:none}
   table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  col.c-date{width:132px}col.c-link{width:112px}col.c-song{width:auto}
+  col.c-date{width:152px}col.c-link{width:112px}col.c-song{width:auto}
   td.song{overflow-wrap:anywhere}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
   th{font-size:12px;letter-spacing:.12em;color:var(--muted);background:#fbf9f4}
@@ -42,7 +42,7 @@
     .latest{flex-direction:column}
     .yt{flex:none;width:100%}
     .latest h2{font-size:26px}
-    col.c-date{width:80px}col.c-link{width:70px}
+    col.c-date{width:88px}col.c-link{width:70px}
     .wrap{padding:20px 10px 40px}
     th,td{padding:10px 6px;font-size:12px}
     th{letter-spacing:0}
@@ -65,13 +65,14 @@
 
   <table>
     <colgroup><col class="c-date"><col class="c-song"><col class="c-link"><col class="c-link"><col class="c-link"></colgroup>
-    <thead><tr><th>Date / Time</th><th>Song</th><th>Threads</th><th>YouTube</th><th>Spotify</th></tr></thead>
+    <thead><tr><th>Date / Time</th><th>Song / Artist / Year</th><th>Threads</th><th>YouTube</th><th>Spotify</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <footer id="foot"></footer>
 </div>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=d=>{const p=String(d).split('-');if(p.length!==3)return d;const dt=new Date(+p[0],+p[1]-1,+p[2]);const w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];return p[0]+'/'+p[1]+'/'+p[2]+' ('+w+')'};
 const ytId=u=>{const m=String(u).match(/youtu\.be\/([\w-]+)/)||String(u).match(/[?&]v=([\w-]+)/);return m?m[1]:''};
 let songs=[];
 function render(list){
@@ -79,7 +80,7 @@ function render(list){
   if(latest){
     const id=ytId(latest.youtube);
     document.getElementById('latest').innerHTML=
-      '<div><div class="kicker">Latest · '+esc(latest.date)+' '+esc(latest.time)+'</div>'+
+      '<div><div class="kicker">Latest · '+esc(fmtDate(latest.date))+' '+esc(latest.time)+'</div>'+
       '<h2>'+esc(latest.title)+'</h2>'+
       '<div class="meta">'+esc(latest.artist)+' / '+esc(latest.year)+'</div>'+
       '<div class="links"><a href="'+esc(latest.threads)+'" target="_blank" rel="noopener">Threads</a>'+
@@ -89,7 +90,7 @@ function render(list){
       '</div><div class="cap"><a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">YouTube</a></div></div>';
   }
   document.getElementById('rows').innerHTML=list.map(s=>
-    '<tr><td class="date">'+esc(s.date)+'<br><span class="t">'+esc(s.time)+'</span></td>'+
+    '<tr><td class="date">'+esc(fmtDate(s.date))+'<br><span class="t">'+esc(s.time)+'</span></td>'+
     '<td class="song"><div class="title">'+esc(s.title)+'</div><div class="artist">'+esc(s.artist)+' / '+esc(s.year)+'</div></td>'+
     '<td><a href="'+esc(s.threads)+'" target="_blank" rel="noopener">Threads</a></td>'+
     '<td><a href="'+esc(s.youtube)+'" target="_blank" rel="noopener">YouTube</a></td>'+
