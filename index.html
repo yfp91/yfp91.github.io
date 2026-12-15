@@ -73,7 +73,7 @@
 </div>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate=d=>{const p=String(d).split('-');if(p.length!==3)return d;const dt=new Date(+p[0],+p[1]-1,+p[2]);const w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];return p[0]+'/'+p[1]+'/'+p[2]+' ('+w+')'};
+const fmtDate=d=>{const p=String(d).split('-');if(p.length!==3)return d;const dt=new Date(+p[0],+p[1]-1,+p[2]);const w=['Sun.','Mon.','Tue.','Wed.','Thu.','Fri.','Sat.'][dt.getDay()];return p[0]+'/'+p[1]+'/'+p[2]+' ('+w+')'};
 const ytId=u=>{const m=String(u).match(/youtu\.be\/([\w-]+)/)||String(u).match(/[?&]v=([\w-]+)/);return m?m[1]:''};
 let songs=[];
 function render(list){
