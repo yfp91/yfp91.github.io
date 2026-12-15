@@ -78,7 +78,7 @@ function render(list){
       '<a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">YouTube</a>'+
       '<a href="'+esc(latest.spotify)+'" target="_blank" rel="noopener">Spotify</a></div></div>'+
       '<div class="yt"><div class="frame">'+(id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':'')+
-      '</div><div class="cap"><a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">'+esc(latest.youtube)+'</a></div></div>';
+      '</div><div class="cap"><a href="'+esc(latest.youtube)+'" target="_blank" rel="noopener">YouTube</a></div></div>';
   }
   document.getElementById('rows').innerHTML=list.map(s=>
     '<tr><td class="date">'+esc(s.date)+'<br><span class="t">'+esc(s.time)+'</span></td>'+
