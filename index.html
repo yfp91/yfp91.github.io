@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Ben’s English Beats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:light;--bg:#f7f5f0;--card:#ffffff;--ink:#1c1a17;--muted:#6f6a61;--line:#e3ded2;--accent:#b34724}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
   .wrap{margin:0 auto;padding:28px 20px 56px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
-  h1{font-size:28px;margin:0;letter-spacing:.02em}
+  h1{font-family:Caveat,cursive;font-weight:700;font-size:46px;margin:0;line-height:1.05}
   .sub{color:var(--muted);font-size:14px;margin-top:6px}
   .sub a{color:var(--accent);text-decoration:none}
-  input.search{display:block;width:208px;min-height:32px;padding:6px 10px;border:1px solid #e4e4e0;border-radius:0;background:#fff;color:#111;font-size:14px;line-height:20px;font-family:inherit}
+  input.search{font-family:"IBM Plex Mono",ui-monospace,monospace;display:block;width:208px;min-height:32px;padding:6px 10px;border:1px solid #e4e4e0;border-radius:0;background:#fff;color:#111;font-size:14px;line-height:20px;font-family:inherit}
   input.search::placeholder{color:#6b6b66}
   .latest{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
-  .latest .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  .latest .kicker{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
   .latest h2{font-size:34px;margin:8px 0 4px;line-height:1.15}
   .latest .meta{color:var(--muted);font-size:15px}
   .links{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
@@ -32,13 +35,13 @@
   col.c-date{width:152px}col.c-link{width:112px}col.c-song{width:auto}
   td.song{overflow-wrap:anywhere}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
-  th{font-size:12px;letter-spacing:.12em;color:var(--muted);background:#fbf9f4}
+  th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--muted);background:#fbf9f4}
   tr:last-child td{border-bottom:0}
-  .date{white-space:nowrap}.date .t{color:var(--muted)}
+  .date{font-family:"IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}.date .t{color:var(--muted)}
   .song .title{font-weight:700;font-size:15px}.song .artist{color:var(--muted);margin-top:2px}
   td a{color:var(--accent);text-decoration:none;white-space:nowrap}
   td a:hover{text-decoration:underline}
-  footer{color:var(--muted);font-size:12px;margin-top:16px;display:flex;justify-content:space-between;gap:16px}
+  footer{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--muted);font-size:12px;margin-top:16px;display:flex;justify-content:space-between;gap:16px}
   @media(max-width:760px){
     .latest{flex-direction:column}
     .yt{flex:none;width:100%}
