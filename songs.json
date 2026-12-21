@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-21",
+      "time": "10:00",
+      "title": "Roses",
+      "artist": "The Chainsmokers, ROZES",
+      "year": 2015,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhMXpEpjxoN",
+      "youtube": "https://youtu.be/G5Mv2iV0wkU",
+      "spotify": "https://open.spotify.com/track/3vv9phIu6Y1vX3jcqaGz5Z"
+    },
+    {
       "date": "2026-12-20",
       "time": "16:00",
       "title": "Do I Wanna Know?",
@@ -231,5 +241,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-20T16:12:33+08:00"
+  "updated_at": "2026-12-21T10:13:55+08:00"
 }
