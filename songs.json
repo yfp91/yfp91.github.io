@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-23",
+      "time": "10:00",
+      "title": "Hey Jude",
+      "artist": "The Beatles",
+      "year": 1968,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhRkBWhk2JQ",
+      "youtube": "https://youtu.be/A_MjCqQoLLA",
+      "spotify": "https://open.spotify.com/track/2iGtdYI4lI0jDpnxJOqZRw"
+    },
+    {
       "date": "2026-12-22",
       "time": "16:00",
       "title": "Enemy",
@@ -271,5 +281,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-22T16:13:41.041338+08:00"
+  "updated_at": "2026-12-23T10:38:57+08:00"
 }
