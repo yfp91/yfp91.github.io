@@ -2,6 +2,16 @@
   "songs": [
     {
       "date": "2026-12-24",
+      "time": "16:00",
+      "title": "Can't Go For That",
+      "artist": "2 Chainz, Ty Dolla $ign, Lil Duval",
+      "year": 2020,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhUumKvDp2C",
+      "youtube": "https://youtu.be/G9-XNrgKqIY",
+      "spotify": "https://open.spotify.com/track/1W1pokpC4XLVjVMXUCWi5l"
+    },
+    {
+      "date": "2026-12-24",
       "time": "10:00",
       "title": "me & ur ghost",
       "artist": "blackbear",
@@ -301,5 +311,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-24T10:14:18+08:00"
+  "updated_at": "2026-12-24T16:08:25.595976+08:00"
 }
