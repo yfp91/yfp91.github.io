@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-24",
+      "time": "10:00",
+      "title": "me & ur ghost",
+      "artist": "blackbear",
+      "year": 2020,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhUGBs2jhM6",
+      "youtube": "https://youtu.be/HQM_T-ijA_I",
+      "spotify": "https://open.spotify.com/track/5tiZBnx5IvETA0Pj3gELjn"
+    },
+    {
       "date": "2026-12-23",
       "time": "16:00",
       "title": "Heathens",
@@ -291,5 +301,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-23T16:06:37+08:00"
+  "updated_at": "2026-12-24T10:14:18+08:00"
 }
