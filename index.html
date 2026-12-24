@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Ben’s English Beats</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +12,13 @@
   :root{color-scheme:light;--bg:#f7f5f0;--card:#ffffff;--ink:#1c1a17;--muted:#6f6a61;--line:#e3ded2;--accent:#b34724}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-  .wrap{margin:0 auto;padding:28px 20px 56px}
+  .wrap{margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
   h1{font-family:Caveat,cursive;font-weight:700;font-size:46px;margin:0;line-height:1.05}
   .sub{font-family:Caveat,cursive;font-weight:600;color:var(--muted);font-size:24px;margin-top:2px;line-height:1.1}
   .sub a{color:var(--accent);text-decoration:none}
   input.search{display:block;width:208px;min-height:32px;padding:6px 10px;border:1px solid #e4e4e0;border-radius:0;background:#fff;color:#111;font-size:14px;line-height:20px;font-family:inherit}
-  input.search::placeholder{color:#6b6b66}
+  input.search::placeholder{color:#6b6b66;font-family:inherit}
   .latest{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
   .latest .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
   .latest h2{font-size:34px;margin:8px 0 4px;line-height:1.15}
@@ -42,16 +42,49 @@
   td a{color:var(--accent);text-decoration:none;white-space:nowrap}
   td a:hover{text-decoration:underline}
   footer{color:var(--muted);font-size:12px;margin-top:16px;display:flex;justify-content:space-between;gap:16px}
-  @media(max-width:760px){
-    .latest{flex-direction:column}
+  /* iPhone Duo 較窄螢幕：單欄閱讀、搜尋滿寬、Latest 上下堆疊、連結等寬三欄 */
+  @media(max-width:639px){
+    .wrap{padding:20px max(10px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+    header{gap:12px}
+    header>div{flex:1 1 100%}
+    h1{font-size:40px}
+    input.search{width:100%;min-height:44px;padding:10px 12px;font-size:16px}
+    .latest{flex-direction:column;gap:16px;padding:16px;margin:16px 0}
+    .latest h2{font-size:30px}
+    .latest .meta{font-size:16px;line-height:1.5}
+    .links{display:grid;grid-template-columns:repeat(3,1fr)}
+    .links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 6px;font-size:14px}
     .yt{flex:none;width:100%}
-    .latest h2{font-size:26px}
-    col.c-date{width:88px}col.c-link{width:70px}
-    .wrap{padding:20px 10px 40px}
-    th,td{padding:10px 6px;font-size:12px}
+    .yt .cap a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+    col.c-date{width:80px}col.c-link{width:58px}
+    th,td{padding:8px 4px;font-size:12px}
     th{letter-spacing:0}
+    .song .title{font-size:14px;line-height:1.35}
+    .song .artist{line-height:1.4}
+    .date{white-space:normal;line-height:1.4}
+    td a{display:inline-flex;align-items:center;min-height:44px}
+    footer{flex-wrap:wrap}
+  }
+  @media(max-width:359px){
+    col.c-date{width:72px}col.c-link{width:54px}
+    th,td{padding:8px 4px;font-size:11px}
     .song .title{font-size:13px}
-    .date{white-space:normal}
+  }
+  /* iPhone Duo 展開螢幕：頂部單列底部齊平、Latest 並排、表格欄寬放寬 */
+  @media(min-width:640px) and (max-width:1023px){
+    .wrap{padding:24px max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+    header{flex-wrap:nowrap}
+    h1{font-size:44px}
+    input.search{width:260px;flex:0 1 260px;min-height:44px;padding:10px 12px;font-size:16px}
+    .latest{gap:20px;padding:20px}
+    .latest>div:first-child{flex:1 1 auto;min-width:0}
+    .latest h2{font-size:clamp(30px,4.5vw,38px)}
+    .links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:14px}
+    .yt{flex:0 1 min(38vw,360px)}
+    .yt .cap a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+    col.c-date{width:124px}col.c-link{width:96px}
+    th,td{padding:11px 10px;font-size:13.5px}
+    td a{display:inline-flex;align-items:center;min-height:44px}
   }
 </style>
 </head>
