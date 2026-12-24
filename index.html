@@ -82,8 +82,19 @@
     .links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:14px}
     .yt{flex:0 1 min(38vw,360px)}
     .yt .cap a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
-    col.c-date{width:124px}col.c-link{width:96px}
-    th,td{padding:11px 10px;font-size:13.5px}
+    /* 與 Space 展開螢幕一致：歌曲清單雙欄卡片，內容與欄位不減少 */
+    table{background:transparent;border:0;border-radius:0;overflow:visible}
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    tbody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    tr{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:"date date date" "song song song" "post yt spotify";background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+    td{border-bottom:0;padding:4px 6px;font-size:13.5px}
+    td.date{grid-area:date}
+    td.song{grid-area:song}
+    td:nth-child(3){grid-area:post}
+    td:nth-child(4){grid-area:yt}
+    td:nth-child(5){grid-area:spotify}
+    .date br{display:none}
+    .date .t{margin-left:8px}
     td a{display:inline-flex;align-items:center;min-height:44px}
   }
 </style>
