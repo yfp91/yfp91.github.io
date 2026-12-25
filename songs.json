@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-25",
+      "time": "10:00",
+      "title": "Not Like Us",
+      "artist": "Kendrick Lamar",
+      "year": 2024,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhWqDmNDznG",
+      "youtube": "https://youtu.be/H58vbez_m4E",
+      "spotify": "https://open.spotify.com/track/6AI3ezQ4o3HUoP6Dhudph3"
+    },
+    {
       "date": "2026-12-24",
       "time": "16:00",
       "title": "Can't Go For That",
@@ -311,5 +321,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-24T16:08:25.595976+08:00"
+  "updated_at": "2026-12-25T10:07:06.917628+08:00"
 }
