@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-26",
+      "time": "10:00",
+      "title": "Summertime Sadness",
+      "artist": "Lana Del Rey",
+      "year": 2012,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhZkkxmj1XS",
+      "youtube": "https://youtu.be/TdrL3QxjyVw",
+      "spotify": "https://open.spotify.com/track/3BJe4B8zGnqEdQPMvfVjuS"
+    },
+    {
       "date": "2026-12-25",
       "time": "16:00",
       "title": "Sugar",
@@ -331,5 +341,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-25T16:07:50.007372+08:00"
+  "updated_at": "2026-12-26T13:11:37.219891+08:00"
 }
