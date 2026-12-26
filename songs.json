@@ -2,6 +2,16 @@
   "songs": [
     {
       "date": "2026-12-26",
+      "time": "16:00",
+      "title": "Even the Nights Are Better",
+      "artist": "Air Supply",
+      "year": 1982,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhZ7xbuDGu8",
+      "youtube": "https://youtu.be/BRx58DgOxeg",
+      "spotify": "https://open.spotify.com/track/09bRmFRViBORKQ2miwp04P"
+    },
+    {
+      "date": "2026-12-26",
       "time": "10:00",
       "title": "Summertime Sadness",
       "artist": "Lana Del Rey",
@@ -341,5 +351,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-26T13:11:37.219891+08:00"
+  "updated_at": "2026-12-26T17:29:33.940219+08:00"
 }
