@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-27",
+      "time": "10:00",
+      "title": "shut up",
+      "artist": "Greyson Chance",
+      "year": 2019,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhcFKSTj_7l",
+      "youtube": "https://youtu.be/SpNn32HA0SI",
+      "spotify": "https://open.spotify.com/track/484GVico7GxlUFcE9l8KqY"
+    },
+    {
       "date": "2026-12-26",
       "time": "16:00",
       "title": "Even the Nights Are Better",
@@ -351,5 +361,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-26T17:29:33.940219+08:00"
+  "updated_at": "2026-12-27T12:39:45+08:00"
 }
