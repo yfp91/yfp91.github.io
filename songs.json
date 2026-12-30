@@ -1,6 +1,16 @@
 {
   "songs": [
     {
+      "date": "2026-12-30",
+      "time": "10:00",
+      "title": "Price Tag",
+      "artist": "Jessie J, B.o.B",
+      "year": 2011,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhjiW35D_q4",
+      "youtube": "https://youtu.be/qMxX-QOV9tI",
+      "spotify": "https://open.spotify.com/track/2fTsFCKRFQ5M0igJgabnLA"
+    },
+    {
       "date": "2026-12-29",
       "time": "16:00",
       "title": "Changes",
@@ -411,5 +421,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-29T16:08:44.908944+08:00"
+  "updated_at": "2026-12-30T10:10:29.435674+08:00"
 }
