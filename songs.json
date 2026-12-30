@@ -2,6 +2,16 @@
   "songs": [
     {
       "date": "2026-12-30",
+      "time": "16:00",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "year": 2001,
+      "threads": "https://www.threads.com/@ben.scribble/post/DhkLw3Uk8Fz",
+      "youtube": "https://youtu.be/gAjR4_CbPpQ",
+      "spotify": "https://open.spotify.com/track/5W3cjX2J3tjhG8zb6u0qHn"
+    },
+    {
+      "date": "2026-12-30",
       "time": "10:00",
       "title": "Price Tag",
       "artist": "Jessie J, B.o.B",
@@ -421,5 +431,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-30T10:10:29.435674+08:00"
+  "updated_at": "2026-12-30T16:12:00+08:00"
 }
