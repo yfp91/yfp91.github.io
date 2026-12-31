@@ -2,6 +2,16 @@
   "songs": [
     {
       "date": "2026-12-31",
+      "time": "16:00",
+      "title": "Let Me Love You",
+      "artist": "DJ Snake, Justin Bieber",
+      "year": 2016,
+      "threads": "https://www.threads.com/@ben.scribble/post/Dhm0Miujv9b",
+      "youtube": "https://youtu.be/euCqAq6BRa4",
+      "spotify": "https://open.spotify.com/track/0lYBSQXN6rCTvUZvg9S0lU"
+    },
+    {
+      "date": "2026-12-31",
       "time": "10:00",
       "title": "DNA.",
       "artist": "Kendrick Lamar",
@@ -441,5 +451,5 @@
       "youtube": "https://youtu.be/L3wKzyIN1yk"
     }
   ],
-  "updated_at": "2026-12-31T10:07:00+08:00"
+  "updated_at": "2026-12-31T16:44:53+08:00"
 }
